@@ -879,7 +879,6 @@
     .catalogo-card{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:18px}
     .catalogo-card h3{margin:6px 0;font-size:1.05rem}
     .catalogo-cat{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
-    .catalogo-preco{font-size:1.35rem;font-weight:800;color:#d4af37;margin:10px 0}
     .agendamento-card{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.4);border-radius:20px;padding:22px;margin:24px 0}
     .agendamento-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
     .agendamento-card label{display:block;font-weight:700;margin-bottom:6px}
@@ -1070,8 +1069,8 @@
 
     <section id="catalogo">
       <div class="secao-topo">
-        <span class="kicker" style="margin-bottom:2px;">Tabela de valores</span>
-        <h2 class="fonte-editorial">Procedimentos e preços</h2>
+        <span class="kicker" style="margin-bottom:2px;">Nossos procedimentos</span>
+        <h2 class="fonte-editorial">Procedimentos</h2>
         <p>Escolha o procedimento e agende online. Segunda a sexta, 9h às 19h; sábado, 9h às 18h; domingo fechado.</p>
       </div>
       <div class="catalogo-grid" id="catalogoGrid"></div>
@@ -1542,19 +1541,19 @@
   
     // Catálogo confirmado + agendamento online (FormSubmit + WhatsApp + Google Agenda por link)
     const CATALOGO_DIVAS = [
-      ["Cabelo","Corte Feminino","R$ 80",45],["Cabelo","Escova Modelada","R$ 65",45],
-      ["Cabelo","Hidratação Profunda","R$ 120",60],["Cabelo","Luzes (Mechas)","a partir de R$ 350",180],
-      ["Cabelo","Coloração","R$ 180",90],["Cabelo","Progressiva","valor a confirmar",120],
-      ["Cabelo","Cabelo Infantil","valor a confirmar",45],
-      ["Unhas","Manicure Completa","R$ 50",45],["Unhas","Pedicure Completa","R$ 60",50],
-      ["Unhas","Manicure + Pedicure","R$ 100",90],["Unhas","Unhas de Gel (Alongamento)","R$ 250",120],
-      ["Unhas","Esmaltação em Gel","R$ 80",60],
-      ["Olhos e Face","Design de Sobrancelhas","R$ 45",30],["Olhos e Face","Henna / Tintura","R$ 30",30],
-      ["Olhos e Face","Lash Lifting","R$ 160",60],["Olhos e Face","Extensão de Cílios Clássica","R$ 190",105],
-      ["Olhos e Face","Buço (Linha/Cera)","R$ 20",15],
-      ["Combos","Combo Diva Express (Escova + Manicure)","R$ 105",90],
-      ["Combos","Combo Olhar Perfeito (Sobrancelha + Henna)","R$ 65",45],
-      ["Combos","Combo Renovação (Hidratação + Escova)","R$ 165",90]
+      ["Cabelo","Corte Feminino",45],["Cabelo","Escova Modelada",45],
+      ["Cabelo","Hidratação Profunda",60],["Cabelo","Luzes (Mechas)",180],
+      ["Cabelo","Coloração",90],["Cabelo","Progressiva",120],
+      ["Cabelo","Cabelo Infantil",45],
+      ["Unhas","Manicure Completa",45],["Unhas","Pedicure Completa",50],
+      ["Unhas","Manicure + Pedicure",90],["Unhas","Unhas de Gel (Alongamento)",120],
+      ["Unhas","Esmaltação em Gel",60],
+      ["Olhos e Face","Design de Sobrancelhas",30],["Olhos e Face","Henna / Tintura",30],
+      ["Olhos e Face","Lash Lifting",60],["Olhos e Face","Extensão de Cílios Clássica",105],
+      ["Olhos e Face","Buço (Linha/Cera)",15],
+      ["Combos","Combo Diva Express (Escova + Manicure)",90],
+      ["Combos","Combo Olhar Perfeito (Sobrancelha + Henna)",45],
+      ["Combos","Combo Renovação (Hidratação + Escova)",90]
     ];
     const EMAIL_SALAO = "Taisfamiliasantana@gmail.com";
     const WHATS_SALAO = "5551991749541";
@@ -1563,11 +1562,10 @@
     CATALOGO_DIVAS.forEach(function(item, i){
       const card = document.createElement("article");
       card.className = "catalogo-card";
-      card.innerHTML = "<div class='catalogo-cat'></div><h3></h3><div class='catalogo-preco'></div><p></p><button type='button' class='btn-primario'>Agendar este</button>";
+      card.innerHTML = "<div class='catalogo-cat'></div><h3></h3><p></p><button type='button' class='btn-primario'>Agendar este</button>";
       card.querySelector(".catalogo-cat").textContent = item[0];
       card.querySelector("h3").textContent = item[1];
-      card.querySelector(".catalogo-preco").textContent = item[2];
-      card.querySelector("p").textContent = "Duração aproximada: " + item[3] + " min";
+      card.querySelector("p").textContent = "Duração aproximada: " + item[2] + " min";
       card.querySelector("button").addEventListener("click", function(){
         campoProcedimento.value = String(i);
         document.getElementById("agendamentoOnline").scrollIntoView({behavior:"smooth"});
@@ -1575,7 +1573,7 @@
       gradeCatalogo.appendChild(card);
       const op = document.createElement("option");
       op.value = String(i);
-      op.textContent = item[1] + " — " + item[2];
+      op.textContent = item[1];
       campoProcedimento.appendChild(op);
     });
     const campoData = document.getElementById("campoData");
@@ -1632,12 +1630,12 @@
         return;
       }
       const dataBR = fmtDataBR(dataStr);
-      const resumo = "Procedimento: " + item[1] + " (" + item[2] + ")\nDia: " + dataBR + "\nHorário: " + hora +
+      const resumo = "Procedimento: " + item[1] + "\nDia: " + dataBR + "\nHorário: " + hora +
         "\nCliente: " + nome + "\nWhatsApp da cliente: " + whatsCliente + "\nE-mail da cliente: " + emailCliente +
         "\nEndereço: " + ENDERECO_SALAO;
-      const linkAgendaCliente = linkGoogleAgenda("DIVAS — " + item[1], dataStr, hora, item[3],
+      const linkAgendaCliente = linkGoogleAgenda("DIVAS — " + item[1], dataStr, hora, item[2],
         "Seu horário no DIVAS Salão de Beleza.\n" + resumo);
-      const linkAgendaSalao = linkGoogleAgenda("Agendamento DIVAS — " + nome + " — " + item[1], dataStr, hora, item[3], resumo);
+      const linkAgendaSalao = linkGoogleAgenda("Agendamento DIVAS — " + nome + " — " + item[1], dataStr, hora, item[2], resumo);
       const btn = document.getElementById("btnConfirmarAgendamento");
       btn.disabled = true; btn.textContent = "Enviando...";
       let emailOk = false;
@@ -1648,7 +1646,7 @@
           body: JSON.stringify({
             _subject: "Novo agendamento DIVAS — " + item[1] + " — " + dataBR + " " + hora,
             _template: "table", _cc: emailCliente, email: emailCliente,
-            nome: nome, procedimento: item[1], valor: item[2], dia: dataBR, horario: hora,
+            nome: nome, procedimento: item[1], dia: dataBR, horario: hora,
             whatsapp_cliente: whatsCliente, email_cliente: emailCliente,
             adicionar_na_google_agenda_do_salao: linkAgendaSalao, resumo: resumo
           })
@@ -1672,7 +1670,7 @@
         "<a class='agenda' target='_blank' rel='noopener noreferrer' id='linkAgendaCliente'>Adicionar na minha Google Agenda</a>" +
         "<a class='lembrete' target='_blank' rel='noopener noreferrer' id='linkLembreteCliente'>Lembrete no meu WhatsApp</a>";
       const bs = caixa.querySelectorAll("b");
-      bs[0].textContent = item[1] + " (" + item[2] + ")"; bs[1].textContent = dataBR; bs[2].textContent = hora;
+      bs[0].textContent = item[1]; bs[1].textContent = dataBR; bs[2].textContent = hora;
       caixa.querySelector("#linkWhatsSalao").href = "https://wa.me/" + WHATS_SALAO + "?text=" + encodeURIComponent(msgSalao);
       caixa.querySelector("#linkAgendaCliente").href = linkAgendaCliente;
       caixa.querySelector("#linkLembreteCliente").href = "https://wa.me/" + (foneCliente.startsWith("55") ? foneCliente : "55" + foneCliente) + "?text=" + encodeURIComponent(msgCliente);
