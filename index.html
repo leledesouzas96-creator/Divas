@@ -875,10 +875,6 @@
     }
   
     /* Catálogo e agendamento online */
-    .catalogo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
-    .catalogo-card{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:18px}
-    .catalogo-card h3{margin:6px 0;font-size:1.05rem}
-    .catalogo-cat{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
     .agendamento-card{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.4);border-radius:20px;padding:22px;margin:24px 0}
     .agendamento-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
     .agendamento-card label{display:block;font-weight:700;margin-bottom:6px}
@@ -907,7 +903,6 @@
       </a>
 
       <nav class="nav-links">
-        <a href="#servicos">Serviços</a>
         <a href="#galeria">Resultados</a>
         <a href="#agendar">Agendar IA</a>
         <a href="#endereco-mapa">Localização</a>
@@ -920,7 +915,6 @@
     </div>
 
     <nav class="gaveta" id="gaveta">
-      <a href="#servicos">Serviços</a>
       <a href="#galeria">Resultados</a>
       <a href="#agendar">Agendar com IA</a>
       <a href="#endereco-mapa">Endereço &amp; Mapa</a>
@@ -934,7 +928,7 @@
         <div class="kicker">Cachoeirinha/RS</div>
         <h1 class="hero-h1 fonte-editorial">Marque o seu momento <em>Diva</em>.</h1>
         <p class="hero-desc">
-          Atendimento especial em pé e mão, progressiva, corte, sobrancelhas e cabelo infantil, com consulta de horários em tempo real diretamente pela Recepcionista DIVAS IA.
+          Agende online com consulta de horários diretamente pela Recepcionista DIVAS IA.
         </p>
         <div class="hero-ctas">
           <button type="button" class="btn-primario" id="btnHeroAgendar">Agendar com IA</button>
@@ -999,82 +993,9 @@
       </div>
     </section>
 
-    <!-- Serviços -->
-    <section id="servicos">
-      <div class="secao-topo">
-        <span class="kicker" style="margin-bottom:2px;">Especialidades</span>
-        <h2 class="fonte-editorial">Serviços do salão</h2>
-        <p>Escolha o serviço desejado para iniciar a reserva no chat com disponibilidade atualizada.</p>
-      </div>
-
-      <div class="lista-servicos">
-        <article class="servico-item">
-          <div>
-            <div class="servico-topo">
-              <h3>Pé e mão</h3>
-              <span class="servico-tag">Unhas</span>
-            </div>
-            <p style="margin-top:8px;">Cutilagem cuidadosa, esmaltação tradicional ou decorada e acabamento duradouro.</p>
-          </div>
-          <button type="button" class="btn-link-srv" data-srv="Pé e mão">Agendar Pé e mão →</button>
-        </article>
-
-        <article class="servico-item">
-          <div>
-            <div class="servico-topo">
-              <h3>Progressiva</h3>
-              <span class="servico-tag">Cabelos</span>
-            </div>
-            <p style="margin-top:8px;">Alinhamento dos fios, redução do frizz e brilho com caimento natural.</p>
-          </div>
-          <button type="button" class="btn-link-srv" data-srv="Progressiva">Agendar Progressiva →</button>
-        </article>
-
-        <article class="servico-item">
-          <div>
-            <div class="servico-topo">
-              <h3>Corte</h3>
-              <span class="servico-tag">Cabelos</span>
-            </div>
-            <p style="margin-top:8px;">Cortes equilibrados e adaptados ao caimento do cabelo e ao seu estilo.</p>
-          </div>
-          <button type="button" class="btn-link-srv" data-srv="Corte">Agendar Corte →</button>
-        </article>
-
-        <article class="servico-item">
-          <div>
-            <div class="servico-topo">
-              <h3>Sobrancelhas</h3>
-              <span class="servico-tag">Olhar</span>
-            </div>
-            <p style="margin-top:8px;">Design preciso e harmonioso para realçar a expressão natural.</p>
-          </div>
-          <button type="button" class="btn-link-srv" data-srv="Sobrancelhas">Agendar Sobrancelhas →</button>
-        </article>
-
-        <article class="servico-item">
-          <div>
-            <div class="servico-topo">
-              <h3>Cabelo infantil</h3>
-              <span class="servico-tag">Infantil</span>
-            </div>
-            <p style="margin-top:8px;">Atendimento tranquilo e acolhedor para os pequenos.</p>
-          </div>
-          <button type="button" class="btn-link-srv" data-srv="Cabelo infantil">Agendar Cabelo infantil →</button>
-        </article>
-      </div>
-    </section>
 
     <!-- Galeria -->
 
-    <section id="catalogo">
-      <div class="secao-topo">
-        <span class="kicker" style="margin-bottom:2px;">Nossos procedimentos</span>
-        <h2 class="fonte-editorial">Procedimentos</h2>
-        <p>Escolha o procedimento e agende online. Segunda a sexta, 9h às 19h; sábado, 9h às 18h; domingo fechado.</p>
-      </div>
-      <div class="catalogo-grid" id="catalogoGrid"></div>
-    </section>
 
     <section id="galeria">
       <div class="secao-topo">
@@ -1174,7 +1095,7 @@
         <p>Escolha procedimento, dia e horário. O pedido vai para o e-mail do salão e você confirma também pelo WhatsApp.</p>
         <form id="formAgendamento">
           <div class="agendamento-grid">
-            <div><label for="campoProcedimento">Procedimento</label><select id="campoProcedimento" required></select></div>
+            <div><label for="campoProcedimento">Procedimento</label><input type="text" id="campoProcedimento" required placeholder="Escreva o procedimento desejado"></div>
             <div><label for="campoData">Dia</label><input type="date" id="campoData" required></div>
             <div><label for="campoHorario">Horário</label><select id="campoHorario" required><option value="">Escolha o dia primeiro</option></select></div>
             <div><label for="campoNome">Seu nome</label><input type="text" id="campoNome" autocomplete="name" required placeholder="Nome completo"></div>
@@ -1539,43 +1460,10 @@
       enviarMensagem(campoMensagem.value);
     });
   
-    // Catálogo confirmado + agendamento online (FormSubmit + WhatsApp + Google Agenda por link)
-    const CATALOGO_DIVAS = [
-      ["Cabelo","Corte Feminino",45],["Cabelo","Escova Modelada",45],
-      ["Cabelo","Hidratação Profunda",60],["Cabelo","Luzes (Mechas)",180],
-      ["Cabelo","Coloração",90],["Cabelo","Progressiva",120],
-      ["Cabelo","Cabelo Infantil",45],
-      ["Unhas","Manicure Completa",45],["Unhas","Pedicure Completa",50],
-      ["Unhas","Manicure + Pedicure",90],["Unhas","Unhas de Gel (Alongamento)",120],
-      ["Unhas","Esmaltação em Gel",60],
-      ["Olhos e Face","Design de Sobrancelhas",30],["Olhos e Face","Henna / Tintura",30],
-      ["Olhos e Face","Lash Lifting",60],["Olhos e Face","Extensão de Cílios Clássica",105],
-      ["Olhos e Face","Buço (Linha/Cera)",15],
-      ["Combos","Combo Diva Express (Escova + Manicure)",90],
-      ["Combos","Combo Olhar Perfeito (Sobrancelha + Henna)",45],
-      ["Combos","Combo Renovação (Hidratação + Escova)",90]
-    ];
+    // Agendamento online (FormSubmit + WhatsApp + Google Agenda por link)
     const EMAIL_SALAO = "Taisfamiliasantana@gmail.com";
     const WHATS_SALAO = "5551991749541";
-    const gradeCatalogo = document.getElementById("catalogoGrid");
     const campoProcedimento = document.getElementById("campoProcedimento");
-    CATALOGO_DIVAS.forEach(function(item, i){
-      const card = document.createElement("article");
-      card.className = "catalogo-card";
-      card.innerHTML = "<div class='catalogo-cat'></div><h3></h3><p></p><button type='button' class='btn-primario'>Agendar este</button>";
-      card.querySelector(".catalogo-cat").textContent = item[0];
-      card.querySelector("h3").textContent = item[1];
-      card.querySelector("p").textContent = "Duração aproximada: " + item[2] + " min";
-      card.querySelector("button").addEventListener("click", function(){
-        campoProcedimento.value = String(i);
-        document.getElementById("agendamentoOnline").scrollIntoView({behavior:"smooth"});
-      });
-      gradeCatalogo.appendChild(card);
-      const op = document.createElement("option");
-      op.value = String(i);
-      op.textContent = item[1];
-      campoProcedimento.appendChild(op);
-    });
     const campoData = document.getElementById("campoData");
     const campoHorario = document.getElementById("campoHorario");
     const avisoData = document.getElementById("avisoData");
@@ -1616,12 +1504,13 @@
     }
     document.getElementById("formAgendamento").addEventListener("submit", async function(ev){
       ev.preventDefault();
-      const item = CATALOGO_DIVAS[Number(campoProcedimento.value)];
+      const procedimento = campoProcedimento.value.trim();
+      const duracaoMin = 60;
       const nome = document.getElementById("campoNome").value.trim();
       const whatsCliente = document.getElementById("campoWhatsCliente").value.trim();
       const emailCliente = document.getElementById("campoEmailCliente").value.trim();
       const dataStr = campoData.value, hora = campoHorario.value;
-      if (!item || !dataStr || !hora || !nome || whatsCliente.replace(/\D/g,"").length < 10 || !emailCliente) {
+      if (!procedimento || !dataStr || !hora || !nome || whatsCliente.replace(/\D/g,"").length < 10 || !emailCliente) {
         avisoData.textContent = "Confira procedimento, dia, horário, nome, WhatsApp com DDD e e-mail.";
         return;
       }
@@ -1630,12 +1519,12 @@
         return;
       }
       const dataBR = fmtDataBR(dataStr);
-      const resumo = "Procedimento: " + item[1] + "\nDia: " + dataBR + "\nHorário: " + hora +
+      const resumo = "Procedimento: " + procedimento + "\nDia: " + dataBR + "\nHorário: " + hora +
         "\nCliente: " + nome + "\nWhatsApp da cliente: " + whatsCliente + "\nE-mail da cliente: " + emailCliente +
         "\nEndereço: " + ENDERECO_SALAO;
-      const linkAgendaCliente = linkGoogleAgenda("DIVAS — " + item[1], dataStr, hora, item[2],
+      const linkAgendaCliente = linkGoogleAgenda("DIVAS — " + procedimento, dataStr, hora, duracaoMin,
         "Seu horário no DIVAS Salão de Beleza.\n" + resumo);
-      const linkAgendaSalao = linkGoogleAgenda("Agendamento DIVAS — " + nome + " — " + item[1], dataStr, hora, item[2], resumo);
+      const linkAgendaSalao = linkGoogleAgenda("Agendamento DIVAS — " + nome + " — " + procedimento, dataStr, hora, duracaoMin, resumo);
       const btn = document.getElementById("btnConfirmarAgendamento");
       btn.disabled = true; btn.textContent = "Enviando...";
       let emailOk = false;
@@ -1644,9 +1533,9 @@
           method: "POST",
           headers: {"Content-Type": "application/json", "Accept": "application/json"},
           body: JSON.stringify({
-            _subject: "Novo agendamento DIVAS — " + item[1] + " — " + dataBR + " " + hora,
+            _subject: "Novo agendamento DIVAS — " + procedimento + " — " + dataBR + " " + hora,
             _template: "table", _cc: emailCliente, email: emailCliente,
-            nome: nome, procedimento: item[1], dia: dataBR, horario: hora,
+            nome: nome, procedimento: procedimento, dia: dataBR, horario: hora,
             whatsapp_cliente: whatsCliente, email_cliente: emailCliente,
             adicionar_na_google_agenda_do_salao: linkAgendaSalao, resumo: resumo
           })
@@ -1658,7 +1547,7 @@
       const msgSalao = "Olá! Sou " + nome + ". Acabei de agendar pelo site do DIVAS:\n" + resumo +
         "\nAdicionar na Google Agenda do salão: " + linkAgendaSalao;
       const foneCliente = whatsCliente.replace(/\D/g,"");
-      const msgCliente = "Lembrete DIVAS: " + item[1] + " no dia " + dataBR + " às " + hora + ". Endereço: " + ENDERECO_SALAO;
+      const msgCliente = "Lembrete DIVAS: " + procedimento + " no dia " + dataBR + " às " + hora + ". Endereço: " + ENDERECO_SALAO;
       const caixa = document.getElementById("confirmacaoAgendamento");
       caixa.style.display = "block";
       caixa.innerHTML = "<strong>Pedido de agendamento registrado!</strong><br>" +
@@ -1670,7 +1559,7 @@
         "<a class='agenda' target='_blank' rel='noopener noreferrer' id='linkAgendaCliente'>Adicionar na minha Google Agenda</a>" +
         "<a class='lembrete' target='_blank' rel='noopener noreferrer' id='linkLembreteCliente'>Lembrete no meu WhatsApp</a>";
       const bs = caixa.querySelectorAll("b");
-      bs[0].textContent = item[1]; bs[1].textContent = dataBR; bs[2].textContent = hora;
+      bs[0].textContent = procedimento; bs[1].textContent = dataBR; bs[2].textContent = hora;
       caixa.querySelector("#linkWhatsSalao").href = "https://wa.me/" + WHATS_SALAO + "?text=" + encodeURIComponent(msgSalao);
       caixa.querySelector("#linkAgendaCliente").href = linkAgendaCliente;
       caixa.querySelector("#linkLembreteCliente").href = "https://wa.me/" + (foneCliente.startsWith("55") ? foneCliente : "55" + foneCliente) + "?text=" + encodeURIComponent(msgCliente);
